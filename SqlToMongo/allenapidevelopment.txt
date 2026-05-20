@@ -1,0 +1,355 @@
+ db.createCollection("client",{
+validator: {
+  $jsonSchema: {
+    bsonType: "object",
+    required: [
+      "ID"
+      ],
+    properties: {
+      ID: {
+        bsonType: "int"
+        },
+      NAME: {
+        bsonType: "string"
+        },
+      DB_HOST: {
+        bsonType: "string"
+        },
+      DB_PORT: {
+        bsonType: "string"
+        },
+      DB_USER: {
+        bsonType: "string"
+        },
+      DB_PASS: {
+        bsonType: "string"
+        },
+      DB_NAME: {
+        bsonType: "string"
+        },
+      PUBLIC_KEY: {
+        bsonType: "string"
+        },
+      CENTER_URL: {
+        bsonType: "string"
+        },
+      CENTER_STUDENT_URL: {
+        bsonType: "string"
+        },
+      DATABASE_TYPE: {
+        bsonType: "string"
+        },
+      S3_CENTER_URL: {
+        bsonType: "string"
+        },
+      SCCITY: {
+        bsonType: "string"
+        },
+      SCCODE: {
+        bsonType: "string"
+        },
+      STUDY_CENTER_NAME: {
+        bsonType: "string"
+        },
+      isActive: {
+        bsonType: "int"
+        }
+      }
+    }
+  }
+}); db['client'].createIndex({
+ID: 1
+},{unique: true}); db.createCollection("client_bkp",{
+validator: {
+  $jsonSchema: {
+    bsonType: "object",
+    required: [
+      "ID"
+      ],
+    properties: {
+      ID: {
+        bsonType: "int"
+        },
+      NAME: {
+        bsonType: "string"
+        },
+      DB_HOST: {
+        bsonType: "string"
+        },
+      DB_PORT: {
+        bsonType: "string"
+        },
+      DB_USER: {
+        bsonType: "string"
+        },
+      DB_PASS: {
+        bsonType: "string"
+        },
+      DB_NAME: {
+        bsonType: "string"
+        },
+      PUBLIC_KEY: {
+        bsonType: "string"
+        },
+      CENTER_URL: {
+        bsonType: "string"
+        },
+      CENTER_STUDENT_URL: {
+        bsonType: "string"
+        },
+      DATABASE_TYPE: {
+        bsonType: "string"
+        },
+      S3_CENTER_URL: {
+        bsonType: "string"
+        },
+      SCCITY: {
+        bsonType: "string"
+        },
+      SCCODE: {
+        bsonType: "string"
+        }
+      }
+    }
+  }
+}); db['client_bkp'].createIndex({},{unique: true}); db.createCollection("cron_details",{
+validator: {
+  $jsonSchema: {
+    bsonType: "object",
+    required: [
+      "ID"
+      ],
+    properties: {
+      ID: {
+        bsonType: "int"
+        },
+      PUBLIC_KEY: {
+        bsonType: "string"
+        },
+      SERVICE_NAME: {
+        bsonType: "string"
+        },
+      START_AT: {
+        bsonType: "date"
+        },
+      END_AT: {
+        bsonType: "date"
+        },
+      STATUS: {
+        bsonType: "int"
+        }
+      }
+    }
+  }
+}); db['cron_details'].createIndex({
+ID: 1
+},{unique: true}); db.createCollection("session",{
+validator: {
+  $jsonSchema: {
+    bsonType: "object",
+    required: [
+      "SESSION_ID"
+      ],
+    properties: {
+      SESSION_ID: {
+        bsonType: "int"
+        },
+      SESSION_NAME: {
+        bsonType: "string"
+        }
+      }
+    }
+  }
+}); db['session'].createIndex({
+SESSION_ID: 1
+},{unique: true}); db.createCollection("student",{
+validator: {
+  $jsonSchema: {
+    bsonType: "object",
+    required: [
+      "STUDENT_ID",
+      "STUDENT_NAME"
+      ],
+    properties: {
+      STUDENT_ID: {
+        bsonType: "int"
+        },
+      ENROLLMENT_NO: {
+        bsonType: "string"
+        },
+      STUDENT_NAME: {
+        bsonType: "string"
+        },
+      EMAIL: {
+        bsonType: "string"
+        },
+      STUDY_CODE: {
+        bsonType: "int"
+        },
+      SESSION_ID: {
+        bsonType: "int"
+        },
+      PASSWORD: {
+        bsonType: "string"
+        },
+      COURSE_ID: {
+        bsonType: "string"
+        },
+      BATCH_ID: {
+        bsonType: "int"
+        },
+      DOB: {
+        bsonType: "date"
+        },
+      STATUS: {
+        bsonType: "int"
+        },
+      B_NAME: {
+        bsonType: "string"
+        },
+      SOURCE_MEDIUM: {
+        bsonType: "int"
+        },
+      FEE: {
+        bsonType: "int"
+        },
+      PHONE: {
+        bsonType: "string"
+        },
+      MOBILE: {
+        bsonType: "string"
+        },
+      REG_DATE: {
+        bsonType: "date"
+        },
+      GENDER: {
+        bsonType: "string"
+        },
+      ENQUIRY_MEDIUM: {
+        bsonType: "string"
+        },
+      GAURDIAN_NAME: {
+        bsonType: "string"
+        },
+      COURSE_CODE: {
+        bsonType: "string"
+        },
+      COURSE_NAME: {
+        bsonType: "string"
+        }
+      }
+    }
+  }
+}); db['student'].createIndex({
+STUDENT_ID: 1
+},{unique: true}); db.createCollection("student_dsat",{
+validator: {
+  $jsonSchema: {
+    bsonType: "object",
+    required: [
+      "STUDENT_ID",
+      "ENROLLMENT_NO",
+      "SESSION_ID"
+      ],
+    properties: {
+      STUDENT_ID: {
+        bsonType: "int"
+        },
+      ENROLLMENT_NO: {
+        bsonType: "int"
+        },
+      STUDENT_NAME: {
+        bsonType: "string"
+        },
+      SESSION_ID: {
+        bsonType: "int"
+        },
+      PASSWORD: {
+        bsonType: "string"
+        }
+      }
+    }
+  }
+}); db['student_dsat'].createIndex({
+STUDENT_ID: 1
+},{unique: true}); db.createCollection("student_temp",{
+validator: {
+  $jsonSchema: {
+    bsonType: "object",
+    required: [
+      "STUDENT_ID",
+      "STUDENT_NAME"
+      ],
+    properties: {
+      STUDENT_ID: {
+        bsonType: "int"
+        },
+      ENROLLMENT_NO: {
+        bsonType: "string"
+        },
+      STUDENT_NAME: {
+        bsonType: "string"
+        },
+      EMAIL: {
+        bsonType: "string"
+        },
+      STUDY_CODE: {
+        bsonType: "int"
+        },
+      SESSION_ID: {
+        bsonType: "int"
+        },
+      PASSWORD: {
+        bsonType: "string"
+        },
+      COURSE_ID: {
+        bsonType: "string"
+        },
+      BATCH_ID: {
+        bsonType: "int"
+        },
+      DOB: {
+        bsonType: "date"
+        },
+      STATUS: {
+        bsonType: "int"
+        },
+      B_NAME: {
+        bsonType: "string"
+        },
+      SOURCE_MEDIUM: {
+        bsonType: "int"
+        },
+      FEE: {
+        bsonType: "int"
+        },
+      PHONE: {
+        bsonType: "string"
+        },
+      MOBILE: {
+        bsonType: "string"
+        },
+      REG_DATE: {
+        bsonType: "date"
+        },
+      GENDER: {
+        bsonType: "string"
+        },
+      ENQUIRY_MEDIUM: {
+        bsonType: "string"
+        },
+      GAURDIAN_NAME: {
+        bsonType: "string"
+        },
+      COURSE_CODE: {
+        bsonType: "string"
+        },
+      COURSE_NAME: {
+        bsonType: "string"
+        }
+      }
+    }
+  }
+}); db['student_temp'].createIndex({
+STUDENT_ID: 1
+},{unique: true});
